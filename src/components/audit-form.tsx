@@ -15,8 +15,8 @@ type Values = Record<AuditField, string>;
 const EMPTY: Values = { email: "", website: "", note: "" };
 const FIELD_ORDER: AuditField[] = ["email", "website", "note"];
 const REQUEST_TIMEOUT_MS = 20_000;
-const CONNECTION_ERROR =
-  "We couldn't send your request. Your details are still here, so check your connection and try again.";
+const SEND_ERROR =
+  "We couldn't send your request. Your details are still here, so please try again in a moment.";
 
 const inputClass =
   "block w-full rounded-none border border-ink/45 bg-sheet px-3.5 py-3 text-base text-ink placeholder:text-muted hover:border-ink aria-invalid:border-error";
@@ -101,7 +101,7 @@ export function AuditForm() {
         setFormError(result.error);
       }
     } catch {
-      setFormError(CONNECTION_ERROR);
+      setFormError(SEND_ERROR);
     } finally {
       setSubmitting(false);
     }
