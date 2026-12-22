@@ -1,5 +1,7 @@
-import { AnswerSpecimen } from "@/components/answer-specimen";
+import { AnswerInspector } from "@/components/answer-inspector";
 import { AuditForm } from "@/components/audit-form";
+import { PillarExplorer } from "@/components/pillar-explorer";
+import { SiteHeader } from "@/components/site-header";
 import { site } from "@/lib/site";
 
 const reasons = [
@@ -17,50 +19,14 @@ const reasons = [
   },
 ];
 
-const auditScope = [
+const services = [
   {
-    term: "AI perception",
-    detail:
-      "What each engine says about you, and where it is wrong, vague or silent.",
+    title: "AEO Audits",
+    body: "A deep diagnostic of how AI models and agents perceive, cite and rank your company against its competitors.",
   },
   {
-    term: "Competitive position",
-    detail:
-      "Who gets named for the questions your buyers ask, and in what order.",
-  },
-  {
-    term: "Citation gaps",
-    detail: "The sources engines cite in your category that leave you out.",
-  },
-  {
-    term: "Crawlability",
-    detail: "Whether AI crawlers and agents can reach and read your pages.",
-  },
-  {
-    term: "Structured data",
-    detail: "Whether your markup states who you are and what you sell.",
-  },
-  {
-    term: "Entity clarity",
-    detail: "Whether your name, offer and key facts agree across the web.",
-  },
-];
-
-const optimizationScope = [
-  {
-    term: "Technical",
-    detail:
-      "Crawler access, rendering, schema and site structure, so engines read the right facts.",
-  },
-  {
-    term: "Content",
-    detail:
-      "Pages that answer buyers' questions directly, with claims specific enough to cite.",
-  },
-  {
-    term: "Authority",
-    detail:
-      "Accurate coverage in the publications, directories and references engines draw on.",
+    title: "AEO Optimization",
+    body: "Ongoing technical, content and authority work to earn durable visibility and recommendations across the major answer engines.",
   },
 ];
 
@@ -142,28 +108,6 @@ const jsonLd = {
   ],
 };
 
-const navLinkClass =
-  "hidden text-[0.9375rem] underline-offset-4 hover:underline md:block";
-
-function Scope({
-  items,
-  className,
-}: {
-  items: { term: string; detail: string }[];
-  className?: string;
-}) {
-  return (
-    <dl className={className}>
-      {items.map(({ term, detail }) => (
-        <div key={term} className="border-t border-line pt-4">
-          <dt className="font-semibold">{term}</dt>
-          <dd className="mt-1.5 leading-relaxed text-muted">{detail}</dd>
-        </div>
-      ))}
-    </dl>
-  );
-}
-
 export default function Home() {
   return (
     <>
@@ -175,30 +119,12 @@ export default function Home() {
       />
       <a
         href="#main"
-        className="sr-only z-10 bg-ink px-4 py-3 text-sheet focus:not-sr-only focus:absolute focus:top-3 focus:left-3"
+        className="sr-only z-30 bg-ink px-4 py-3 text-sheet focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
       >
         Skip to content
       </a>
 
-      <header className="border-b border-ink">
-        <div className="shell flex h-18 items-center justify-between">
-          <span className="text-2xl font-bold tracking-[-0.045em]">Titan</span>
-          <nav aria-label="Main" className="flex items-center gap-8">
-            <a href="#aeo" className={navLinkClass}>
-              What AEO is
-            </a>
-            <a href="#services" className={navLinkClass}>
-              Services
-            </a>
-            <a
-              href="#free-audit"
-              className="border border-ink px-4 py-2.5 text-[0.9375rem] font-medium transition-colors hover:bg-ink hover:text-sheet"
-            >
-              Free AEO audit
-            </a>
-          </nav>
-        </div>
-      </header>
+      <SiteHeader />
 
       <main id="main">
         <section aria-labelledby="hero-title" className="shell pt-14 pb-20 md:pt-20 md:pb-28">
@@ -209,24 +135,22 @@ export default function Home() {
             Be the company <br />
             AI recommends.
           </h1>
-          <div className="mt-10 grid gap-14 md:mt-16 lg:grid-cols-12 lg:gap-10">
-            <div className="lg:col-span-4">
-              <p className="max-w-[34rem] text-lg leading-relaxed md:text-xl md:leading-relaxed">
-                Titan is an Answer Engine Optimization agency for B2B companies.
-                We measure how ChatGPT, Claude, Perplexity, Grok and Google AI
-                Overviews describe, cite and recommend you, then do the work to
-                improve it.
-              </p>
-              <a
-                href="#free-audit"
-                className="mt-9 inline-block bg-cite px-6 py-4 font-medium text-sheet transition-colors hover:bg-ink"
-              >
-                Request a free AEO audit
-              </a>
-            </div>
-            <div className="lg:col-span-7 lg:col-start-6">
-              <AnswerSpecimen />
-            </div>
+          <div className="mt-10 flex flex-col items-start gap-9 md:mt-12 lg:flex-row lg:items-end lg:justify-between">
+            <p className="max-w-[44rem] text-lg leading-relaxed md:text-xl md:leading-relaxed">
+              Titan is an Answer Engine Optimization agency for B2B companies.
+              We measure how ChatGPT, Claude, Perplexity, Grok and Google AI
+              Overviews describe, cite and recommend you, then do the work to
+              improve it.
+            </p>
+            <a
+              href="#free-audit"
+              className="inline-block shrink-0 bg-cite px-6 py-4 font-medium text-sheet transition-colors hover:bg-ink"
+            >
+              Request a free AEO audit
+            </a>
+          </div>
+          <div className="mt-14 md:mt-16">
+            <AnswerInspector />
           </div>
         </section>
 
@@ -267,34 +191,27 @@ export default function Home() {
           aria-labelledby="services-title"
           className="border-t border-ink"
         >
-          <div className="shell">
-            <h2 id="services-title" className="heading py-16 md:py-24">
+          <div className="shell py-20 md:py-28">
+            <h2 id="services-title" className="heading">
               An audit, and the work that follows it
             </h2>
-            <div className="grid border-t border-ink lg:grid-cols-12">
-              <article className="py-12 md:py-16 lg:col-span-7 lg:pr-14">
-                <h3 className="text-[1.75rem] leading-tight font-medium tracking-[-0.025em] md:text-4xl">
-                  AEO Audits
-                </h3>
-                <p className="mt-4 max-w-[36rem] text-lg leading-relaxed">
-                  A deep diagnostic of how AI models and agents perceive, cite
-                  and rank your company against its competitors.
-                </p>
-                <Scope
-                  items={auditScope}
-                  className="mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-2"
-                />
-              </article>
-              <article className="border-t border-ink py-12 md:py-16 lg:col-span-5 lg:border-t-0 lg:border-l lg:pl-14">
-                <h3 className="text-[1.75rem] leading-tight font-medium tracking-[-0.025em] md:text-4xl">
-                  AEO Optimization
-                </h3>
-                <p className="mt-4 max-w-[36rem] text-lg leading-relaxed">
-                  Ongoing work to earn durable visibility and recommendations
-                  across the major answer engines.
-                </p>
-                <Scope items={optimizationScope} className="mt-10 grid gap-y-8" />
-              </article>
+            <div className="mt-10 grid gap-10 md:mt-14 lg:grid-cols-2 lg:gap-0">
+              {services.map(({ title, body }) => (
+                <article
+                  key={title}
+                  className="border-t border-line pt-6 lg:border-t-0 lg:border-l lg:px-10 lg:pt-0 lg:first:border-l-0 lg:first:pl-0"
+                >
+                  <h3 className="text-[1.75rem] leading-tight font-medium tracking-[-0.025em] md:text-4xl">
+                    {title}
+                  </h3>
+                  <p className="mt-4 max-w-[36rem] text-lg leading-relaxed">
+                    {body}
+                  </p>
+                </article>
+              ))}
+            </div>
+            <div className="mt-14 md:mt-16">
+              <PillarExplorer />
             </div>
           </div>
         </section>
@@ -305,7 +222,7 @@ export default function Home() {
           className="bg-deep text-sheet [&_a]:outline-sheet"
         >
           <div className="shell grid gap-14 py-20 md:py-28 lg:grid-cols-12 lg:gap-10">
-            <div className="lg:col-span-6">
+            <div className="lg:sticky lg:top-28 lg:col-span-6 lg:self-start">
               <h2 id="free-audit-title" className="heading">
                 Start with a free AEO audit of your site
               </h2>
@@ -331,7 +248,7 @@ export default function Home() {
                 ))}
               </ol>
             </div>
-            <div className="lg:col-span-5 lg:col-start-8">
+            <div className="min-w-0 lg:col-span-5 lg:col-start-8">
               <AuditForm />
             </div>
           </div>

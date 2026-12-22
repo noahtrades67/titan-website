@@ -24,6 +24,8 @@
     color: var(--color-ink);
     font-family: var(--font-sans);
     text-rendering: optimizeLegibility;
+    /* Height of the sticky header. */
+    scroll-padding-top: 4.5rem;
   }
 
   h1,
@@ -52,6 +54,14 @@
       scroll-behavior: smooth;
     }
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      transition-duration: 0s !important;
+    }
+  }
 }
 
 @utility shell {
@@ -70,4 +80,17 @@
   font-weight: 500;
   line-height: 1.04;
   letter-spacing: -0.03em;
+}
+
+/* New content fades in where it stands. Re-key the element to replay it. */
+@utility settle {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: settle 220ms ease-out;
+  }
+}
+
+@keyframes settle {
+  from {
+    opacity: 0;
+  }
 }
