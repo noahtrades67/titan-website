@@ -20,6 +20,10 @@ Import the repository in Vercel and keep the detected Next.js settings. No envir
 | `NEXT_PUBLIC_SITE_URL` | Canonical origin for metadata, the sitemap and structured data. Defaults to the Vercel production domain. |
 | `AUDIT_WEBHOOK_URL` | Receives each valid audit request as a JSON `POST`. |
 
+## Illustrative content
+
+The hero answers live in `src/lib/answer-examples.ts` and the services explorer in `src/lib/pillars.ts`. Both use placeholder companies and text we wrote. The explorer follows Company C from the maintenance example, so change them together.
+
 ## Audit requests
 
 The form posts to `POST /api/audit-request` (`src/app/api/audit-request/route.ts`). Each valid request is written to the function logs as one JSON line with `"event":"audit_request.received"`.

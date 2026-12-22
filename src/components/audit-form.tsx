@@ -1,9 +1,11 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
+import { AuditPreview } from "@/components/audit-preview";
 import {
   HONEYPOT_FIELD,
   NOTE_MAX_LENGTH,
+  normalizeWebsite,
   validateAuditRequest,
   type AuditField,
   type AuditFieldErrors,
@@ -19,7 +21,7 @@ const SEND_ERROR =
   "We couldn't send your request. Your details are still here, so please try again in a moment.";
 
 const inputClass =
-  "block w-full rounded-none border border-ink/45 bg-sheet px-3.5 py-3 text-base text-ink placeholder:text-muted hover:border-ink aria-invalid:border-error";
+  "block w-full rounded-none border border-ink/45 bg-sheet px-3.5 py-3 text-base text-ink placeholder:text-muted transition-colors hover:border-ink aria-invalid:border-error";
 
 function validate(values: Values): AuditFieldErrors {
   const result = validateAuditRequest(values);
@@ -44,8 +46,12 @@ export function AuditForm() {
     email: string;
     domain: string;
   } | null>(null);
+  // Set on blur, so screen readers hear the domain once and not per keystroke.
+  const [announced, setAnnounced] = useState("");
   const formRef = useRef<HTMLFormElement>(null);
   const confirmationRef = useRef<HTMLHeadingElement>(null);
+
+  const domain = normalizeWebsite(values.website)?.domain;
 
   useEffect(() => {
     if (confirmed) confirmationRef.current?.focus();
@@ -134,6 +140,9 @@ export function AuditForm() {
             </dd>
           </div>
         </dl>
+        <div className="mt-6">
+          <AuditPreview domain={confirmed.domain} />
+        </div>
         <button
           type="button"
           onClick={() => setConfirmed(null)}
@@ -153,7 +162,7 @@ export function AuditForm() {
       noValidate
       onSubmit={handleSubmit}
       aria-label="Free AEO audit request"
-      className="relative bg-sheet p-6 text-ink md:p-10"
+      className="relative bg-sheet p-6 text-ink max-[22rem]:p-4 md:p-10"
     >
       <div>
         <label htmlFor="audit-email" className="mb-2 block font-medium">
@@ -193,12 +202,21 @@ export function AuditForm() {
           placeholder="company.com"
           value={values.website}
           onChange={(event) => update("website", event.target.value)}
-          onBlur={() => checkOnBlur("website")}
+          onBlur={() => {
+            checkOnBlur("website");
+            setAnnounced(domain ? `Audit preview updated for ${domain}` : "");
+          }}
           aria-invalid={Boolean(errors.website)}
           aria-describedby={errors.website ? "audit-website-error" : undefined}
           className={inputClass}
         />
         <FieldError id="audit-website-error" message={errors.website} />
+        <div className="mt-3">
+          <AuditPreview domain={domain} />
+        </div>
+        <p role="status" className="sr-only">
+          {announced}
+        </p>
       </div>
 
       <div className="mt-6">
